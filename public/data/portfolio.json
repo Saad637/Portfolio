@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T09:03:36.927Z",
+  "updatedAt": "2026-12-16T09:07:50.537Z",
   "profile": {
     "name": "Muhammad Saad",
-    "title": "Computer Science Student · Aspiring ML engineering",
+    "title": "Computer Science Student · Aspiring ML engineer",
     "photo": "uploads/ba51f9cc61bd.webp",
     "tagline": "I'm a 5th-semester Computer Science student at COMSATS University Islamabad, passionate about Full-Stack Web Development, Artificial Intelligence, and Machine Learning. I enjoy building practical soft",
     "about": [
@@ -30,12 +30,12 @@
   "education": [
     {
       "id": "edu-1",
-      "institution": "[University Name]",
+      "institution": "Comsats University Islamabad",
       "degree": "BS Computer Science",
-      "start": "[Start year]",
-      "end": "Present",
+      "start": "2024",
+      "end": "2028",
       "grade": "",
-      "details": "[Currently in 5th semester. Add relevant coursework, such as Data Structures, Databases, Operating Systems.]"
+      "details": "Currently Studying in 5th semester"
     }
   ],
   "experience": [],
@@ -45,15 +45,21 @@
       "id": "skill-1",
       "category": "Languages",
       "items": [
-        "[Language 1]",
-        "[Language 2]"
+        "English",
+        "Urdu",
+        "Pushto"
       ]
     },
     {
       "id": "skill-2",
-      "category": "Frontend",
+      "category": "COMPUTER SCIENCE",
       "items": [
-        "[Skill]"
+        "Full Stack Web Devolopment",
+        "Machine Learning",
+        "Python",
+        "Java",
+        "C++",
+        "WordPress"
       ]
     },
     {
