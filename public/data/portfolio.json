@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T09:11:34.064Z",
+  "updatedAt": "2026-12-16T21:21:34.438Z",
   "profile": {
     "name": "Muhammad Saad",
     "title": "Computer Science Student · Aspiring ML engineer",
@@ -74,17 +74,23 @@
   "projects": [
     {
       "id": "proj-1",
-      "title": "[Project Title]",
-      "summary": "[One-line summary of what the project does.]",
-      "description": "[Longer description: the problem, your approach, and what you learned. Replace this from the dashboard.]",
+      "title": "InternBridge",
+      "summary": "A MERN-stack internship management system for universities: seven user roles, document approvals, supervisor assignments and evaluation.",
+      "description": "InternBridge manages a university's internship course from start to finish. Students register their internship, then submit their agreement, proposal, weekly logs, final report and reflective summary. Each document goes through an approval chain (Faculty Supervisor, Internship Incharge or Committee) with deadlines and change requests.\n\nIt supports seven roles: Student, Faculty Supervisor, Site Supervisor, Internship Incharge, Internship Committee, Program Incharge and HOD. Each role sees only the students in its scope. Site Supervisors don't need an account; they mark students through a secure link.\n\nStudents are evaluated out of 100: 40 from the Faculty Supervisor, 40 from the Site Supervisor and 20 from the Incharge and Committee, under a configurable marking policy. The HOD gets an analytics dashboard and an audit log.\n\nThe backend is an Express + MongoDB REST API with JWT authentication, role-based permissions, input validation and rate-limited login, covered by 200+ automated tests. The frontend is built with React, Tailwind CSS and Recharts.",
       "category": "Web",
       "tags": [
-        "[Tech 1]",
-        "[Tech 2]"
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Mongoose",
+        "Tailwind CSS",
+        "JWT",
+        "Recharts"
       ],
-      "repo": "",
+      "repo": "Saad637/InternBridge",
       "demoUrl": "",
-      "image": "",
+      "image": "uploads/9265c18d1041.webp",
       "featured": true
     }
   ],
