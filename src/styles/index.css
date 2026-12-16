@@ -63,12 +63,22 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* keeps section titles visible under the sticky header */
+    /* The space for the sticky header comes from scroll-mt-20 on each section
+       (adding scroll-padding here as well would double it). */
   }
 
   body {
     @apply bg-bg text-ink font-sans antialiased;
     transition: background-color 0.25s ease, color 0.25s ease;
+    /* Safety net: nothing may make the page wider than the phone screen. */
+    overflow-x: clip;
+  }
+
+  /* Grid and flex children may shrink below their content's width, so a long
+     email address or link truncates instead of widening the page on phones. */
+  .grid > *,
+  .flex > * {
+    min-width: 0;
   }
 
   ::selection {

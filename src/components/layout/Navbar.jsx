@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
@@ -23,9 +23,23 @@ export default function Navbar({ name, sections }) {
     return () => document.removeEventListener('keydown', onKey)
   }, [])
 
+  // On phones, closing the menu and starting a smooth scroll at the same moment
+  // makes the browser cancel the scroll. So when the menu is open we remember
+  // the target, close the menu, and scroll once its closing animation ends.
+  const pendingTarget = useRef(null)
   const go = (id) => (e) => {
-    setOpen(false)
-    scrollToSection(id, e)
+    e.preventDefault()
+    if (open) {
+      pendingTarget.current = id
+      setOpen(false)
+    } else {
+      scrollToSection(id)
+    }
+  }
+  const scrollAfterMenuCloses = () => {
+    const id = pendingTarget.current
+    pendingTarget.current = null
+    if (id) scrollToSection(id)
   }
 
   return (
@@ -76,13 +90,14 @@ export default function Navbar({ name, sections }) {
         </div>
       </nav>
 
-      <AnimatePresence>
+      <AnimatePresence onExitComplete={scrollAfterMenuCloses}>
         {open && (
           <motion.div
             id="mobile-menu"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
             className="overflow-hidden border-t border-line lg:hidden"
           >
             <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-1 px-5 py-4 sm:px-8">
