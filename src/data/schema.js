@@ -3,6 +3,7 @@
  * missing, so an older or hand-edited JSON file can never crash the site.
  */
 import { createId } from '../utils/id'
+import { MAX_PROJECT_IMAGES } from '../config/site'
 
 export const DEFAULT_CATEGORIES = ['Web', 'Mobile', 'AI / ML', 'Systems', 'Game', 'Other']
 
@@ -30,7 +31,7 @@ export const emptyProject = () => ({
   tags: [],
   repo: '',
   demoUrl: '',
-  image: '',
+  images: [], // screenshots; the first one is the cover shown on the card
   featured: false,
 })
 
@@ -114,7 +115,8 @@ export function normalizePortfolio(raw) {
         tags: arr(pr.tags).map(str).filter(Boolean),
         repo: str(pr.repo),
         demoUrl: str(pr.demoUrl),
-        image: str(pr.image),
+        // Older data had a single "image"; it becomes the first screenshot.
+        images: (arr(pr.images).length ? arr(pr.images) : [pr.image]).map(str).filter(Boolean).slice(0, MAX_PROJECT_IMAGES),
         featured: Boolean(pr.featured),
       })),
     categories: arr(data.categories).length ? arr(data.categories).map(str) : [...DEFAULT_CATEGORIES],

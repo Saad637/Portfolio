@@ -94,12 +94,13 @@ export default function ProjectsManager() {
               <li key={p.id} className="flex items-center gap-3 rounded-xl border border-line bg-bg/40 p-2.5 pr-3">
                 <ReorderButtons index={i} total={projects.length} onMove={move} label={p.title} />
                 <div className="h-12 w-20 shrink-0 overflow-hidden rounded-lg border border-line bg-surface-2">
-                  {p.image && <img src={assetUrl(p.image)} alt="" className="h-full w-full object-cover" />}
+                  {p.images[0] && <img src={assetUrl(p.images[0])} alt="" className="h-full w-full object-cover" />}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold text-ink">{p.title || 'Untitled'}</p>
                   <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
                     <Badge>{p.category}</Badge>
+                    {p.images.length > 1 && <span className="text-xs text-muted">{p.images.length} screenshots</span>}
                     {p.repo && <span className="truncate font-mono text-xs text-muted">{p.repo}</span>}
                   </div>
                 </div>

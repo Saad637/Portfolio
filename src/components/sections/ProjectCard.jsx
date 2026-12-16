@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Star } from 'lucide-react'
+import { ArrowUpRight, Images, Star } from 'lucide-react'
 import Badge from '../ui/Badge'
 import { GitHubIcon } from '../ui/Icons'
 import RepoMeta from './RepoMeta'
@@ -7,9 +7,10 @@ import { useGitHubRepo } from '../../hooks/useGitHub'
 import { assetUrl } from '../../utils/assets'
 import { repoUrl } from '../../utils/validation'
 
-export function ProjectImage({ project, className = '' }) {
-  if (project.image) {
-    return <img src={assetUrl(project.image)} alt={`Screenshot of ${project.title}`} loading="lazy" decoding="async" className={`absolute inset-0 h-full w-full object-cover ${className}`} />
+export function ProjectImage({ project, src, className = '' }) {
+  const image = src ?? project.images[0]
+  if (image) {
+    return <img src={assetUrl(image)} alt={`Screenshot of ${project.title}`} loading="lazy" decoding="async" className={`absolute inset-0 h-full w-full object-cover ${className}`} />
   }
   // No screenshot yet: a quiet code-style placeholder instead of a broken image.
   return (
@@ -48,6 +49,11 @@ export default function ProjectCard({ project, onOpen, large = false }) {
         {project.featured && (
           <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-md bg-bg/85 px-2 py-1 text-xs font-semibold text-accent backdrop-blur">
             <Star size={12} fill="currentColor" aria-hidden /> Featured
+          </span>
+        )}
+        {project.images.length > 1 && (
+          <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md bg-bg/85 px-2 py-1 font-mono text-xs font-semibold text-ink backdrop-blur">
+            <Images size={12} aria-hidden /> {project.images.length}
           </span>
         )}
       </button>

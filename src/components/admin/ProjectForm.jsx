@@ -3,7 +3,8 @@ import { BadgeCheck, Loader2, Search } from 'lucide-react'
 import Modal from '../ui/Modal'
 import Button from '../ui/Button'
 import Notice from '../ui/Notice'
-import ImagePicker from '../ui/ImagePicker'
+import ImageListPicker from '../ui/ImageListPicker'
+import { MAX_PROJECT_IMAGES } from '../../config/site'
 import TagInput from '../ui/TagInput'
 import { Select, TextArea, TextField, Toggle } from '../ui/Field'
 import { getRepo, describeGitHubError } from '../../utils/github'
@@ -140,7 +141,13 @@ export default function ProjectForm({ open, initial, categories, onSave, onClose
         </div>
 
         <TextField label="Live demo URL" type="url" value={project.demoUrl} onChange={set('demoUrl')} error={errors.demoUrl} placeholder="https://" />
-        <ImagePicker label="Screenshot" value={project.image} onChange={set('image')} hint="PNG, JPG or WebP. Automatically resized and compressed." />
+        <ImageListPicker
+          label="Screenshots"
+          value={project.images}
+          onChange={set('images')}
+          max={MAX_PROJECT_IMAGES}
+          hint="Select several files at once. The first is the cover on your project card; visitors see all of them in the project's gallery."
+        />
         <Toggle label="Featured project" description="Featured projects are shown first, as larger cards." checked={project.featured} onChange={set('featured')} />
         <button type="submit" className="hidden" aria-hidden tabIndex={-1} />
       </form>

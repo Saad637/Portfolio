@@ -77,6 +77,16 @@ describe('schema', () => {
     expect(normalizePortfolio(data)).toEqual(data) // idempotent
   })
 
+  it('turns an old single "image" into the first screenshot and caps the list', () => {
+    const old = normalizePortfolio({ projects: [{ title: 'A', image: 'uploads/a.webp' }] })
+    expect(old.projects[0].images).toEqual(['uploads/a.webp'])
+    expect(old.projects[0]).not.toHaveProperty('image')
+    const many = normalizePortfolio({ projects: [{ title: 'B', images: Array.from({ length: 12 }, (_, i) => `uploads/${i}.webp`), image: 'ignored' }] })
+    expect(many.projects[0].images).toHaveLength(8)
+    expect(many.projects[0].images[0]).toBe('uploads/0.webp')
+    expect(normalizePortfolio({ projects: [{ title: 'C' }] }).projects[0].images).toEqual([])
+  })
+
   it('detects placeholders', () => {
     expect(isPlaceholder('[Your Name]')).toBe(true)
     expect(isPlaceholder('Ayesha Khan')).toBe(false)
@@ -161,8 +171,8 @@ describe('publish', () => {
     })
 
     const photo = 'data:image/webp;base64,UklGRg=='
-    const data = normalizePortfolio({ ...published, profile: { ...published.profile, photo }, projects: [{ ...published.projects[0], image: photo }] })
-    expect(countPendingFiles(data)).toBe(2)
+    const data = normalizePortfolio({ ...published, profile: { ...published.profile, photo }, projects: [{ ...published.projects[0], images: [photo, photo] }] })
+    expect(countPendingFiles(data)).toBe(3) // same image used 3 times
 
     const steps = []
     const result = await publishPortfolio({ owner: 'me', repo: 'site', token: 'tkn', data, onProgress: (s) => steps.push(s) })
@@ -171,7 +181,7 @@ describe('publish', () => {
     const blobCalls = calls.filter((c) => c.path === '/git/blobs')
     expect(blobCalls).toHaveLength(2) // 1 image + 1 json
     expect(result.data.profile.photo).toMatch(/^uploads\/[0-9a-f]{12}\.webp$/)
-    expect(result.data.projects[0].image).toBe(result.data.profile.photo)
+    expect(result.data.projects[0].images).toEqual([result.data.profile.photo, result.data.profile.photo])
     expect(result.data.updatedAt).toBeTruthy()
 
     const tree = calls.find((c) => c.path === '/git/trees').body

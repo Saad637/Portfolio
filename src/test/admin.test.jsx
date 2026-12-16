@@ -220,6 +220,28 @@ describe('public site', () => {
     expect(within(dialog).getByRole('link', { name: /view code/i })).toHaveAttribute('href', 'https://github.com/me/alpha')
   })
 
+  it('shows every screenshot of a project in a gallery', async () => {
+    const user = userEvent.setup()
+    const shots = ['data:image/png;base64,AAA1', 'data:image/png;base64,AAA2', 'data:image/png;base64,AAA3']
+    renderAt('/', { ...sample, projects: [{ ...sample.projects[0], images: shots }] })
+    // the card shows the cover and how many screenshots there are
+    const card = (await screen.findByRole('button', { name: 'Open details for Alpha' })).closest('article')
+    expect(within(card).getByText('3')).toBeInTheDocument()
+    expect(within(card).getByAltText('Screenshot of Alpha')).toHaveAttribute('src', shots[0])
+
+    await user.click(within(card).getByRole('button', { name: 'Open details for Alpha' }))
+    const dialog = await screen.findByRole('dialog', { name: 'Alpha' })
+    expect(within(dialog).getByText('1 / 3')).toBeInTheDocument()
+    await user.click(within(dialog).getByRole('button', { name: 'Next screenshot' }))
+    expect(within(dialog).getByText('2 / 3')).toBeInTheDocument()
+    await user.click(within(dialog).getByRole('button', { name: 'Show screenshot 3' }))
+    expect(within(dialog).getByText('3 / 3')).toBeInTheDocument()
+    await user.click(within(dialog).getByRole('button', { name: 'Next screenshot' }))
+    expect(within(dialog).getByText('1 / 3')).toBeInTheDocument() // wraps around
+    await user.click(within(dialog).getByRole('button', { name: 'Previous screenshot' }))
+    expect(within(dialog).getByText('3 / 3')).toBeInTheDocument()
+  })
+
   it('validates the contact form', async () => {
     const user = userEvent.setup()
     renderAt('/')

@@ -28,6 +28,8 @@ export const GITHUB_CACHE_TTL_MS = 30 * 60 * 1000
 // Images are resized and converted before they are stored in the draft.
 export const IMAGE_MAX_WIDTH = 1280
 export const IMAGE_QUALITY = 0.82
+// Screenshots per project. Each is compressed to roughly 100-200 KB.
+export const MAX_PROJECT_IMAGES = 8
 export const RESUME_MAX_BYTES = 2 * 1024 * 1024
 
 export const SOCIAL_PLATFORMS = [

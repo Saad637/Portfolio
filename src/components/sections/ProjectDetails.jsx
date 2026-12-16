@@ -4,7 +4,7 @@ import Badge from '../ui/Badge'
 import Button from '../ui/Button'
 import { GitHubIcon } from '../ui/Icons'
 import RepoMeta from './RepoMeta'
-import { ProjectImage } from './ProjectCard'
+import ProjectGallery from './ProjectGallery'
 import { useGitHubRepo } from '../../hooks/useGitHub'
 import { repoUrl } from '../../utils/validation'
 
@@ -37,9 +37,7 @@ export default function ProjectDetails({ project, onClose }) {
     >
       {project && (
         <div className="space-y-5">
-          <div className="relative aspect-video overflow-hidden rounded-xl border border-line">
-            <ProjectImage project={project} />
-          </div>
+          <ProjectGallery key={project.id} project={project} />
           <div className="flex flex-wrap items-center gap-3">
             <Badge tone="violet">{project.category}</Badge>
             {project.repo && <RepoMeta state={repoState} />}
