@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T21:21:34.438Z",
+  "updatedAt": "2026-12-16T21:23:23.538Z",
   "profile": {
     "name": "Muhammad Saad",
     "title": "Computer Science Student · Aspiring ML engineer",
@@ -90,7 +90,14 @@
       ],
       "repo": "Saad637/InternBridge",
       "demoUrl": "",
-      "image": "uploads/9265c18d1041.webp",
+      "images": [
+        "uploads/9265c18d1041.webp",
+        "uploads/50873460fe88.webp",
+        "uploads/9a595244f229.webp",
+        "uploads/7d494c42034b.webp",
+        "uploads/faa25a402183.webp",
+        "uploads/e859b3fbe32e.webp"
+      ],
       "featured": true
     }
   ],
