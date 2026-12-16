@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO: edit these to match your details (they are what search engines and link previews show) -->
+    <title>Your Name · Computer Science Student & Developer</title>
+    <meta name="description" content="Portfolio of [Your Name], a Computer Science student building web applications. Projects, skills, education and contact details." />
+    <meta name="author" content="[Your Name]" />
+    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="[Your Name] · Developer Portfolio" />
+    <meta property="og:description" content="Projects, skills and experience of [Your Name], Computer Science student." />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+
+    <!-- Apply the saved theme before first paint so the page never flashes the wrong colors -->
+    <script>
+      try {
+        var t = localStorage.getItem('portfolio-theme')
+        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+        if (t === 'dark') document.documentElement.classList.add('dark')
+      } catch (e) {
+        document.documentElement.classList.add('dark')
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>This portfolio needs JavaScript enabled to display.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

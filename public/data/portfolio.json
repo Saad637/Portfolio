@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "updatedAt": null,
+  "profile": {
+    "name": "[Your Name]",
+    "title": "Computer Science Student · Aspiring Software Developer",
+    "photo": "",
+    "tagline": "[One sentence about what you build or care about. Example: I build web apps that solve small, real problems.]",
+    "about": [
+      "[Paragraph 1: who you are, where you study, and what got you into Computer Science.]",
+      "[Paragraph 2: what you are learning now, the kind of work you enjoy, and what you are looking for, such as an internship.]"
+    ],
+    "location": "[City, Country]",
+    "email": "",
+    "phone": "",
+    "availability": "[Open to internships]",
+    "githubUsername": "",
+    "resume": "",
+    "socials": [
+      { "platform": "github", "url": "" },
+      { "platform": "linkedin", "url": "" }
+    ]
+  },
+  "education": [
+    {
+      "id": "edu-1",
+      "institution": "[University Name]",
+      "degree": "BS Computer Science",
+      "start": "[Start year]",
+      "end": "Present",
+      "grade": "",
+      "details": "[Currently in 5th semester. Add relevant coursework, such as Data Structures, Databases, Operating Systems.]"
+    }
+  ],
+  "skills": [
+    { "id": "skill-1", "category": "Languages", "items": ["[Language 1]", "[Language 2]"] },
+    { "id": "skill-2", "category": "Frontend", "items": ["[Skill]"] },
+    { "id": "skill-3", "category": "Tools", "items": ["Git", "GitHub"] }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "[Project Title]",
+      "summary": "[One-line summary of what the project does.]",
+      "description": "[Longer description: the problem, your approach, and what you learned. Replace this from the dashboard.]",
+      "category": "Web",
+      "tags": ["[Tech 1]", "[Tech 2]"],
+      "repo": "",
+      "demoUrl": "",
+      "image": "",
+      "featured": true
+    }
+  ],
+  "experience": [],
+  "achievements": [],
+  "categories": ["Web", "Mobile", "AI / ML", "Systems", "Game", "Other"]
+}
