@@ -1,24 +1,30 @@
 {
   "version": 1,
-  "updatedAt": null,
+  "updatedAt": "2026-12-16T09:03:36.927Z",
   "profile": {
-    "name": "[Your Name]",
-    "title": "Computer Science Student · Aspiring Software Developer",
-    "photo": "",
-    "tagline": "[One sentence about what you build or care about. Example: I build web apps that solve small, real problems.]",
+    "name": "Muhammad Saad",
+    "title": "Computer Science Student · Aspiring ML engineering",
+    "photo": "uploads/ba51f9cc61bd.webp",
+    "tagline": "I'm a 5th-semester Computer Science student at COMSATS University Islamabad, passionate about Full-Stack Web Development, Artificial Intelligence, and Machine Learning. I enjoy building practical soft",
     "about": [
-      "[Paragraph 1: who you are, where you study, and what got you into Computer Science.]",
-      "[Paragraph 2: what you are learning now, the kind of work you enjoy, and what you are looking for, such as an internship.]"
+      "I'm a 5th-semester Computer Science student at COMSATS University Islamabad. My interest in technology and problem-solving inspired me to pursue Computer Science, where I enjoy learning how software works and how technology can be used to solve real-world problems. I started exploring programming through different academic projects, which gradually developed my interest in software and web development.",
+      "Currently, I'm learning Full-Stack Web Development, Artificial Intelligence, and Machine Learning while improving my programming and problem-solving skills. I enjoy building practical applications, experimenting with new technologies, and turning ideas into working projects. I'm looking forward to gaining hands-on experience through internships, collaborative projects, and opportunities to grow as a software developer."
     ],
-    "location": "[City, Country]",
-    "email": "",
-    "phone": "",
-    "availability": "[Open to internships]",
-    "githubUsername": "",
+    "location": "Islamabad, Pakistan",
+    "email": "muhammadsaadmandanr@gmail.com",
+    "phone": "03449196637",
+    "availability": "Open to internships and Jobs",
+    "githubUsername": "Saad637",
     "resume": "",
     "socials": [
-      { "platform": "github", "url": "" },
-      { "platform": "linkedin", "url": "" }
+      {
+        "platform": "github",
+        "url": "https://github.com/Saad637"
+      },
+      {
+        "platform": "linkedin",
+        "url": "https://www.linkedin.com/in/muhammad-saad-b9583436b/"
+      }
     ]
   },
   "education": [
@@ -32,10 +38,32 @@
       "details": "[Currently in 5th semester. Add relevant coursework, such as Data Structures, Databases, Operating Systems.]"
     }
   ],
+  "experience": [],
+  "achievements": [],
   "skills": [
-    { "id": "skill-1", "category": "Languages", "items": ["[Language 1]", "[Language 2]"] },
-    { "id": "skill-2", "category": "Frontend", "items": ["[Skill]"] },
-    { "id": "skill-3", "category": "Tools", "items": ["Git", "GitHub"] }
+    {
+      "id": "skill-1",
+      "category": "Languages",
+      "items": [
+        "[Language 1]",
+        "[Language 2]"
+      ]
+    },
+    {
+      "id": "skill-2",
+      "category": "Frontend",
+      "items": [
+        "[Skill]"
+      ]
+    },
+    {
+      "id": "skill-3",
+      "category": "Tools",
+      "items": [
+        "Git",
+        "GitHub"
+      ]
+    }
   ],
   "projects": [
     {
@@ -44,14 +72,22 @@
       "summary": "[One-line summary of what the project does.]",
       "description": "[Longer description: the problem, your approach, and what you learned. Replace this from the dashboard.]",
       "category": "Web",
-      "tags": ["[Tech 1]", "[Tech 2]"],
+      "tags": [
+        "[Tech 1]",
+        "[Tech 2]"
+      ],
       "repo": "",
       "demoUrl": "",
       "image": "",
       "featured": true
     }
   ],
-  "experience": [],
-  "achievements": [],
-  "categories": ["Web", "Mobile", "AI / ML", "Systems", "Game", "Other"]
+  "categories": [
+    "Web",
+    "Mobile",
+    "AI / ML",
+    "Systems",
+    "Game",
+    "Other"
+  ]
 }
